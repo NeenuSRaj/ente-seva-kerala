@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnteSeva Kerala | Citizen Services & Document Guide</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">
+        <span class="logo-icon">🌴</span>
+        <span>EnteSeva <strong>Kerala</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#checklist" data-i18n="nav_checklist">Checklist</a>
+        <a href="#guides" data-i18n="nav_guides">Guides</a>
+        <a href="#ai-tools" data-i18n="nav_tools">AI & PDF Tools</a>
+        <button class="lang-btn" id="langToggle">മലയാളം / EN</button>
+        <button class="btn-primary" id="openLoginBtn" data-i18n="nav_login">Login</button>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="badge" data-i18n="hero_badge">Simplified Kerala e-Governance Guide</span>
+      <h1 data-i18n="hero_title">All Kerala Government Services, Documents & Guides in One Place</h1>
+      <p data-i18n="hero_subtitle">Check required documents, follow step-by-step application guides, and simplify official paperwork effortlessly.</p>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for Income Certificate, Ration Card, Driving License..." />
+        <button class="btn-primary" id="searchBtn" data-i18n="search_btn">Search</button>
+      </div>
+
+      <div class="popular-tags">
+        <span data-i18n="popular_label">Popular:</span>
+        <button class="tag-pill" data-search="Income">Income Certificate</button>
+        <button class="tag-pill" data-search="Nativity">Nativity Certificate</button>
+        <button class="tag-pill" data-search="Ration">Ration Card</button>
+        <button class="tag-pill" data-search="Driving">Driving License</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Directory Section -->
+  <section id="services" class="services-section container">
+    <div class="section-header">
+      <h2 data-i18n="dir_title">Kerala Services Directory</h2>
+      <p data-i18n="dir_sub">Browse official services by department</p>
+    </div>
+
+    <!-- Category Filter Buttons -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All Services</button>
+      <button class="filter-btn" data-filter="revenue">Revenue</button>
+      <button class="filter-btn" data-filter="civil">Civil Supplies</button>
+      <button class="filter-btn" data-filter="mvd">Motor Vehicles</button>
+      <button class="filter-btn" data-filter="local">Local Self-Govt</button>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="services-grid" id="servicesGrid">
+      <div class="service-card" data-category="revenue">
+        <span class="dept-tag revenue">Revenue Department</span>
+        <h3>Income Certificate</h3>
+        <p>Required for scholarships, fee concessions, and welfare schemes.</p>
+        <button class="btn-secondary view-checklist-btn" data-service="income">View Checklist & Guide →</button>
+      </div>
+
+      <div class="service-card" data-category="revenue">
+        <span class="dept-tag revenue">Revenue Department</span>
+        <h3>Nativity / Community Certificate</h3>
+        <p>Proof of nativity or caste for reservation and government benefits.</p>
+        <button class="btn-secondary view-checklist-btn" data-service="nativity">View Checklist & Guide →</button>
+      </div>
+
+      <div class="service-card" data-category="civil">
+        <span class="dept-tag civil">Civil Supplies</span>
+        <h3>Ration Card Services</h3>
+        <p>New card applications, member addition, address change, and category updates.</p>
+        <button class="btn-secondary view-checklist-btn" data-service="ration">View Checklist & Guide →</button>
+      </div>
+
+      <div class="service-card" data-category="mvd">
+        <span class="dept-tag mvd">Motor Vehicles Department</span>
+        <h3>Driving License & Learners</h3>
+        <p>Apply for Learner's License, Driving Test slots, renewal, and address change.</p>
+        <button class="btn-secondary view-checklist-btn" data-service="dl">View Checklist & Guide →</button>
+      </div>
+
+      <div class="service-card" data-category="local">
+        <span class="dept-tag local">Local Self-Government</span>
+        <h3>Birth / Death / Marriage Certificate</h3>
+        <p>Register vital events and download digitally signed certificates via K-SMART.</p>
+        <button class="btn-secondary view-checklist-btn" data-service="ksmart">View Checklist & Guide →</button>
+      </div>
+
+      <div class="service-card" data-category="revenue">
+        <span class="dept-tag revenue">Revenue Department</span>
+        <h3>Possession & Non-Attachment Certificate</h3>
+        <p>Land ownership proof required for bank loans, building permits, and registration.</p>
+        <button class="btn-secondary view-checklist-btn" data-service="possession">View Checklist & Guide →</button>
+      </div>
+    </div>
+    <p id="noResultsMsg" class="no-results" style="display:none;">No matching services found. Try another keyword!</p>
+  </section>
+
+  <!-- Step 3: Document Checklist Section -->
+  <section id="checklist" class="checklist-section container">
+    <div class="section-header">
+      <h2 data-i18n="chk_title">Document Checklist</h2>
+      <p data-i18n="chk_sub">Select a service above to see exact documents required</p>
+    </div>
+
+    <div class="checklist-card" id="checklistCard">
+      <div class="checklist-placeholder">
+        <p>👆 Select a service card above to view the required document checklist and application guide.</p>
+      </div>
+      
+      <div class="checklist-content" id="checklistContent" style="display: none;">
+        <h3 id="selectedServiceName">Service Name</h3>
+        <ul class="documents-list" id="documentsList"></ul>
+        <div class="checklist-footer">
+          <span class="tip-badge">💡 Tip: Keep scanned copies in PDF/JPEG under 200KB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 4: Step-by-Step Application Guides Section -->
+  <section id="guides" class="guides-section container">
+    <div class="section-header">
+      <h2 data-i18n="guide_title">Step-by-Step Application Guide</h2>
+      <p data-i18n="guide_sub">Follow these exact steps to submit your application online</p>
+    </div>
+
+    <div class="guide-card" id="guideCard">
+      <div class="guide-placeholder">
+        <p>📋 Select a service from the directory above to load its step-by-step guide.</p>
+      </div>
+
+      <div class="guide-content" id="guideContent" style="display: none;">
+        <div class="guide-header">
+          <div>
+            <span class="portal-badge" id="portalName">Official Portal</span>
+            <h3 id="guideServiceName">How to Apply</h3>
+          </div>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="portalLink">Open Official Portal ↗️</a>
+        </div>
+
+        <ol class="steps-timeline" id="stepsList"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Document Explainer & PDF Tools Section -->
+  <section id="ai-tools" class="tools-section container">
+    <div class="section-header">
+      <h2 data-i18n="tools_title">AI Document Explainer & PDF Utilities</h2>
+      <p data-i18n="tools_sub">Simplify complex government circulars and prepare files for upload</p>
+    </div>
+
+    <div class="tools-grid">
+      <!-- AI Explainer Box -->
+      <div class="tool-box">
+        <h3>🤖 AI Government Notice Explainer</h3>
+        <p>Paste any confusing government order or notice text below to get a simple summary.</p>
+        <textarea id="noticeInput" rows="4" placeholder="Paste government order / notice text here..."></textarea>
+        <button class="btn-primary" id="explainBtn">Simplify Text</button>
+        <div class="ai-output" id="aiOutput" style="display:none;"></div>
+      </div>
+
+      <!-- Quick PDF / Size Checker Tool -->
+      <div class="tool-box">
+        <h3>📄 Portal File Size Validator</h3>
+        <p>Check if your certificate PDF or photo meets Kerala e-District / K-SMART upload limits (Max 200KB).</p>
+        <input type="file" id="fileCheckerInput" accept=".pdf,.jpg,.jpeg,.png" class="file-input" />
+        <div class="file-status" id="fileStatus">Select a file to check its size & format.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="close-modal" id="closeLoginBtn">&times;</button>
+      <h3>Citizen Login</h3>
+      <p>Sign in to save your document checklists and track applications.</p>
+      <form id="loginForm">
+        <label>Mobile Number or Email</label>
+        <input type="text" id="loginUser" placeholder="Enter mobile number or email" required />
+        <label>Password / OTP</label>
+        <input type="password" id="loginPass" placeholder="Enter password" required />
+        <button type="submit" class="btn-primary full-width">Login to EnteSeva</button>
+      </form>
+      <p id="loginMessage" class="login-msg"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 EnteSeva Kerala. Built to simplify public service access.</p>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#guides">Guides</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
